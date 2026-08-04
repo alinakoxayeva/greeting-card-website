@@ -9,6 +9,7 @@
   <!-- EmailJS SDK -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <link rel="icon" href="./assets/tebriklelogosvg.svg" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
   
 </head>
 <body class="bg-purple-50 text-gray-800 min-h-screen flex items-center justify-center p-4">
@@ -22,8 +23,8 @@
     <div id="screen-envelope" class="hidden flex-1 flex flex-col items-center justify-center space-y-6">
       <p id="sender-notice" class="text-lg font-medium text-purple-700">Filankəsdən sənə bir təbrik var!</p>
       <div id="open-envelope-btn" class="cursor-pointer transform hover:scale-105 transition">
-        <div class="w-32 h-24 bg-purple-200 border-2 border-purple-400 rounded-lg flex items-center justify-center shadow-md">
-          <span class="text-3xl">✉️</span>
+        <div class="w-32 h-24  rounded-lg flex items-center justify-center">
+          <span class="text-3xl"><img src="/assets/download (13) 1.svg" alt=""></span>
         </div>
       </div>
       <p class="text-sm text-gray-400 animate-pulse">Zərfə toxun</p>
@@ -39,6 +40,7 @@
       <button id="next-to-cake-btn" class="mt-4 bg-purple-600 text-white px-6 py-2 rounded-xl text-sm hover:bg-purple-700 transition">
         Tortu üflə 🎉
       </button>
+      
     </div>
 
     <!-- 3. QƏBUL EDƏN: Tort Üfləmə Ekranı -->
@@ -48,13 +50,14 @@
       <!-- Tort & Şamlar -->
       <div class="relative flex flex-col items-center">
         <div id="candle-flame" class="text-yellow-400 text-2xl animate-bounce">🔥</div>
-        <div class="text-6xl">🎂</div>
+        <div class="cake text-6xl"><img src="./assets/Happy birthday cake emoji _ AI Emoji Generator.svg" alt="cake" srcset=""></div>
       </div>
 
       <p class="text-xs text-gray-500">Düyməni basıb saxlayaraq şamı söndür</p>
       <button id="blow-btn" class="w-16 h-16 bg-red-500 rounded-full text-white font-bold shadow-lg active:scale-95 transition">
         Üflə
       </button>
+      <canvas id="confettiCanvas"></canvas>
     </div>
 
     <!-- 4. YARADICI: Təbrik Hazırlama Formu -->
