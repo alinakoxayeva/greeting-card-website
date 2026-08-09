@@ -135,7 +135,6 @@ function setupEventListeners() {
 
   function startBlowing() {
     holdTimer = setTimeout(() => {
-      document.getElementById("candle-flame").classList.add("hidden");
       initConfetti();
       animate();
     }, 2000); // 2 saniyə basıb saxladıqda şam sönür
