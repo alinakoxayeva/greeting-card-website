@@ -64,6 +64,7 @@ function setupEventListeners() {
   const button = document.getElementById("trigger");
 
   let particles = [];
+  let animationRunning = false;
   const colors = [
     "#007bff",
     "#28a745",
@@ -83,11 +84,11 @@ function setupEventListeners() {
   class Confetto {
     constructor() {
       this.x = Math.random() * canvas.width;
-      this.y = Math.random() * -canvas.height; // Start above viewport
+      this.y = -20; // Pəncərənin üstündən başla
       this.size = Math.random() * 8 + 5;
       this.color = colors[Math.floor(Math.random() * colors.length)];
-      this.speedX = Math.random() * 2 - 1;
-      this.speedY = Math.random() * 3 + 2;
+      this.speedX = (Math.random() - 0.5) * 1.5; // Orta sürətə sabit sürət
+      this.speedY = 2.5; // Daimi orta sürət (aşağı doğru)
       this.rotation = Math.random() * 360;
       this.rotationSpeed = Math.random() * 4 - 2;
     }
@@ -117,7 +118,7 @@ function setupEventListeners() {
   // Initialize particles array
   function initConfetti() {
     particles = [];
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 200; i++) {
       particles.push(new Confetto());
     }
   }
@@ -129,12 +130,16 @@ function setupEventListeners() {
       p.update();
       p.draw();
     });
-    requestAnimationFrame(animate);
+    if (animationRunning) {
+      requestAnimationFrame(animate);
+    }
   }
   //-----------------------------------------------------------
 
   function startBlowing() {
     holdTimer = setTimeout(() => {
+      document.getElementById("candle-flame").classList.add("hidden");
+      animationRunning = true;
       initConfetti();
       animate();
     }, 2000); // 2 saniyə basıb saxladıqda şam sönür
