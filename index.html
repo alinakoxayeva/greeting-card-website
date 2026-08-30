@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Təbriklə ✨ | Özəl Təbrik Kartı</title>
-    <link rel="stylesheet" href="style.css?v=3.0">
+    <link rel="stylesheet" href="style.css?v=4.0">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     
     <!-- EmailJS SDK -->
@@ -43,6 +43,16 @@
                         <input type="email" id="toEmail" placeholder="ornek@mail.com">
                     </div>
 
+                    <div class="form-group">
+                        <label for="themeSelect">Mövzu / Dizayn Seç:</label>
+                        <select id="themeSelect">
+                            <option value="birthday" data-emoji="🎂">🎂 Ad Günü</option>
+                            <option value="love" data-emoji="💜">💜 Sevgi</option>
+                            <option value="congrats" data-emoji="🎉">🎉 Təbrik</option>
+                            <option value="thanks" data-emoji="🙏">🙏 Təşəkkür</option>
+                        </select>
+                    </div>
+
                     <button type="submit" class="primary-btn" id="generateBtn">✨ Linki Yarat və Kopyala</button>
                     <button type="button" class="secondary-btn" id="sendEmailBtn">📧 Email ilə Göndər</button>
                 </form>
@@ -52,13 +62,19 @@
         <!-- Baxış / Vizual Bölmə (Kart Paylaşıldıqda Açılan Ekran) -->
         <section class="preview-section hidden" id="preview-step">
             <div class="mobile-frame">
+                <canvas id="confettiCanvas"></canvas>
+
+                <!-- 1. Zərf ekranı -->
                 <div class="screen-content" id="screen-envelope">
                     <div class="envelope-box" id="openEnvelopeBtn">
-                        <div class="envelope-icon">✉️</div>
-                        <p>Məktubu açmaq üçün toxun</p>
+                        <img src="assets/catsvgimage.svg" alt="" class="envelope-cat">
+                        <img src="assets/envelopesvg.svg" alt="" class="envelope-graphic">
+                        <p id="envelopeHint">Sənə bir təbrik var 💌</p>
+                        <span class="tap-hint">Açmaq üçün toxun</span>
                     </div>
                 </div>
 
+                <!-- 2. Məktub ekranı -->
                 <div class="screen-content hidden" id="screen-letter">
                     <div class="letter-paper">
                         <h3 id="previewTo">Kimə: </h3>
@@ -68,8 +84,24 @@
                     </div>
                 </div>
 
-                <div class="screen-content hidden" id="screen-cake">
-                    <h3>Tortunu Seç & Şamı Üfür</h3>
+                <!-- 3. Tortunu seç (tema/rəng) ekranı -->
+                <div class="screen-content hidden" id="screen-cake-select">
+                    <h3>Tortunu Seç</h3>
+                    <div class="cake-display">
+                        <img src="assets/Happy birthday cake emoji _ AI Emoji Generator.svg" alt="Tort" class="cake-emoji-img">
+                    </div>
+                    <div class="color-dots" id="colorDots">
+                        <button class="color-dot" style="--dot-color:#f3b6d3" data-color="#e2578f" aria-label="Çəhrayı"></button>
+                        <button class="color-dot" style="--dot-color:#7a4a2b" data-color="#7a4a2b" aria-label="Qəhvəyi"></button>
+                        <button class="color-dot" style="--dot-color:#f2c14e" data-color="#f2c14e" aria-label="Sarı"></button>
+                        <button class="color-dot" style="--dot-color:#e0463f" data-color="#e0463f" aria-label="Qırmızı"></button>
+                    </div>
+                    <button class="confirm-btn" id="confirmCakeBtn">Təsdiqlə</button>
+                </div>
+
+                <!-- 4. Tortu üflə ekranı -->
+                <div class="screen-content hidden" id="screen-cake-blow">
+                    <h3>Tortu Üflə</h3>
                     <div class="cake-display">
                         <div class="cake" id="cakeGraphic">
                             <div class="candle" id="candle">
@@ -78,11 +110,15 @@
                             <div class="cake-body">🎂</div>
                         </div>
                     </div>
+                    <button class="blow-circle-btn" id="blowBtn" aria-label="Şamı üfür">🕯️</button>
+                    <span class="tap-hint">Üfürmək üçün toxun</span>
+                </div>
 
-                    <button class="action-btn" id="blowBtn">🕯️ Şamı Üfür</button>
-                    
-                    <div class="success-message hidden" id="successMsg">
-                        <h4>Təbrikiniz göndərildi! 🎉</h4>
+                <!-- 5. Uğur ekranı -->
+                <div class="screen-content hidden" id="screen-success">
+                    <div class="success-message" id="successMsg">
+                        <span class="popper-emoji">🎉</span>
+                        <h4>Təbrikiniz göndərildi!</h4>
                         <a href="index.html" class="reset-link">Yeni Kart Hazırla</a>
                     </div>
                 </div>

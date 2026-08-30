@@ -1,3 +1,8 @@
+:root {
+    --accent: #805ad5;
+    --accent-dark: #6b46c1;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -148,7 +153,7 @@ body {
     width: 100%;
     max-width: 380px;
     min-height: 560px;
-    background: linear-gradient(160deg, #f3e8ff 0%, #e9d8fd 100%);
+    background: linear-gradient(160deg, var(--accent) 0%, var(--accent-dark) 100%);
     border-radius: 28px;
     box-shadow: 0 10px 30px rgba(107, 70, 193, 0.18);
     padding: 24px;
@@ -159,6 +164,17 @@ body {
     text-align: center;
     position: relative;
     overflow: hidden;
+    transition: background 0.4s ease;
+}
+
+#confettiCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
 }
 
 .screen-content {
@@ -182,18 +198,28 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     padding: 20px;
     transition: transform 0.2s ease;
+    z-index: 6;
 }
 
 .envelope-box:hover {
     transform: scale(1.04);
 }
 
-.envelope-icon {
-    font-size: 72px;
-    animation: bounce 1.6s ease-in-out infinite;
+.envelope-cat {
+    width: 90px;
+    height: auto;
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+}
+
+.envelope-graphic {
+    width: 180px;
+    height: auto;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+    border-radius: 10px;
 }
 
 @keyframes bounce {
@@ -202,9 +228,16 @@ body {
 }
 
 .envelope-box p {
-    color: #6b46c1;
-    font-weight: 600;
-    font-size: 14px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+.tap-hint {
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    font-size: 12.5px;
 }
 
 /* Məktub ekranı */
@@ -257,11 +290,13 @@ body {
     background: #6b46c1;
 }
 
-/* Tort ekranı */
-#screen-cake h3 {
-    color: #6b46c1;
-    font-size: 17px;
-    margin-bottom: 6px;
+/* Tort ekranları (seçim + üflə) */
+#screen-cake-select h3,
+#screen-cake-blow h3 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
 }
 
 .cake-display {
@@ -271,22 +306,93 @@ body {
     height: 140px;
 }
 
-.cake {
-    position: relative;
+.cake-emoji-img {
+    width: 150px;
+    height: auto;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.25));
+}
+
+/* Rəng/tema nöqtələri */
+.color-dots {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    margin: 6px 0 4px;
 }
 
-.cake-body {
-    font-size: 88px;
-    line-height: 1;
+.color-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--dot-color);
+    border: 3px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    padding: 0;
 }
 
-.candle {
-    position: relative;
-    margin-bottom: -6px;
-    transition: opacity 0.4s ease;
+.color-dot:hover {
+    transform: scale(1.1);
+}
+
+.color-dot.selected {
+    border-color: #ffffff;
+    transform: scale(1.15);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.35);
+}
+
+.confirm-btn {
+    margin-top: 10px;
+    padding: 12px 36px;
+    background: #ffffff;
+    color: var(--accent-dark);
+    border: none;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.confirm-btn:hover {
+    background: #f3e8ff;
+}
+
+.confirm-btn:active {
+    transform: scale(0.97);
+}
+
+/* Şamı üfür - dairəvi qırmızı düymə */
+.blow-circle-btn {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #e0463f;
+    border: 4px solid rgba(255,255,255,0.7);
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: transform 0.15s ease;
+}
+
+.blow-circle-btn:hover {
+    transform: scale(1.06);
+}
+
+.blow-circle-btn:active {
+    transform: scale(0.94);
+}
+
+.blow-circle-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@keyframes flicker {
+    from { transform: scale(1) rotate(-2deg); }
+    to { transform: scale(1.1) rotate(2deg); }
 }
 
 .flame {
@@ -298,9 +404,22 @@ body {
     animation: flicker 0.6s ease-in-out infinite alternate;
 }
 
-@keyframes flicker {
-    from { transform: scale(1) rotate(-2deg); }
-    to { transform: scale(1.1) rotate(2deg); }
+.candle {
+    position: relative;
+    margin-bottom: -6px;
+    transition: opacity 0.4s ease;
+}
+
+.cake-body {
+    font-size: 88px;
+    line-height: 1;
+}
+
+.cake {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .flame.out {
@@ -308,35 +427,33 @@ body {
     animation: none;
 }
 
-.action-btn {
-    padding: 12px 28px;
-    background: #805ad5;
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.1s;
-}
-
-.action-btn:hover {
-    background: #6b46c1;
-}
-
-.action-btn:active {
-    transform: scale(0.97);
-}
-
 .success-message {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     animation: fadeIn 0.5s ease;
+    z-index: 6;
+}
+
+.popper-emoji {
+    font-size: 56px;
+    animation: pop 0.5s cubic-bezier(.36,1.6,.6,1);
+}
+
+@keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
 }
 
 .success-message h4 {
-    color: #38a169;
-    font-size: 18px;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.success-message .reset-link {
+    color: #ffffff;
+    text-decoration: underline;
+    opacity: 0.85;
 }
