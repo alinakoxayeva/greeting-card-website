@@ -6,7 +6,7 @@
     <title>Təbriklə ✨ | Özəl Təbrik Kartı</title>
     <link rel="stylesheet" href="style.css?v=4.0">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    
+    <link rel="icon" href="./assets/tebriklelogosvg.svg">
     <!-- EmailJS SDK -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
@@ -25,21 +25,21 @@
                 <form id="greetingForm">
                     <div class="form-group">
                         <label for="toName">Kimə (Ad):</label>
-                        <input type="text" id="toName" placeholder="Məs: Vüsal" required>
+                        <input type="text" id="toName" placeholder="Ad" required>
                     </div>
 
                     <div class="form-group">
                         <label for="fromName">Kimdən (Ad):</label>
-                        <input type="text" id="fromName" placeholder="Məs: Alina" required>
+                        <input type="text" id="fromName" placeholder="Ad" required>
                     </div>
 
                     <div class="form-group">
                         <label for="message">Təbrik Mesajı:</label>
-                        <textarea id="message" rows="4" placeholder="Ad günün mübarək! Arzu edirəm ki..." required></textarea>
+                        <textarea id="message" rows="4" placeholder="Arzu edirəm ki..." required></textarea>
                     </div>
 
                     <div class="form-group">
-                        <label for="toEmail">Alıcının Email ünvanı (İsteğə bağlı):</label>
+                        <label for="toEmail">Alıcının Email ünvanı (İstəyə bağlı):</label>
                         <input type="email" id="toEmail" placeholder="ornek@mail.com">
                     </div>
 
@@ -53,8 +53,8 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="primary-btn" id="generateBtn">✨ Linki Yarat və Kopyala</button>
-                    <button type="button" class="secondary-btn" id="sendEmailBtn">📧 Email ilə Göndər</button>
+                    <button type="submit" class="primary-btn" id="generateBtn">Linki Yarat və Kopyala</button>
+                    <button type="button" class="secondary-btn" id="sendEmailBtn">Email ilə Göndər</button>
                 </form>
             </div>
         </main>
@@ -80,7 +80,7 @@
                         <h3 id="previewTo">Kimə: </h3>
                         <p id="previewText"></p>
                         <span id="previewFrom" class="from-text">Kimdən: </span>
-                        <button class="next-btn" id="toCakeBtn">Tortu Gör 🎂</button>
+                        <button class="next-btn" id="toCakeBtn">Tortu Gör</button>
                     </div>
                 </div>
 
