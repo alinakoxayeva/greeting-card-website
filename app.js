@@ -1,5 +1,5 @@
 // EmailJS Initialization (Səlahiyyət açarını buraya əlavə edəcəksən)
-emailjs.init("service_n4s2bmc");
+emailjs.init("aSuoxg5cuuhEBp_tO");
 
 document.addEventListener("DOMContentLoaded", () => {
   const urlParams = new URLSearchParams(window.location.search);
