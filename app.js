@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         sendEmailBtn.innerText = "Göndərilir...";
 
-        emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", templateParams)
+        emailjs.send("service_sxniffh", "template_g318zgp", templateParams)
             .then(() => {
                 alert('Təbrik kartı uğurla e-poçta göndərildi! 🎉');
                 sendEmailBtn.innerText = "📧 Email ilə Göndər";
