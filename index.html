@@ -4,18 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Təbriklə ✨ | Özəl Təbrik Kartı</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3.0">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 <body>
     <div class="app-container">
-        <!-- Başlıq -->
         <header class="header">
             <h1>Təbriklə ✨</h1>
             <p>Sevdiklərinə özəl təbrik göndər</p>
         </header>
 
-        <!-- Form Bölməsi (Kartın hazırlanması) -->
+        <!-- Form Bölməsi -->
         <main class="card-builder" id="builder-step">
             <div class="card-form-wrapper">
                 <h2>Təbrik Kartı Hazırla</h2>
@@ -37,19 +39,17 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Mövzu / Dizayn Seç:</label>
-                        <select id="themeSelect">
-                            <option value="birthday">🎉 Ad Günü</option>
-                            <option value="congrats">✨ Təbrik</option>
-                        </select>
+                        <label for="toEmail">Alıcının Email ünvanı (İsteğə bağlı):</label>
+                        <input type="email" id="toEmail" placeholder="ornek@mail.com">
                     </div>
 
-                    <button type="submit" class="primary-btn">✨ Kartı Yarat və Bax</button>
+                    <button type="submit" class="primary-btn" id="generateBtn">✨ Linki Yarat və Kopyala</button>
+                    <button type="button" class="secondary-btn" id="sendEmailBtn">📧 Email ilə Göndər</button>
                 </form>
             </div>
         </main>
 
-        <!-- Baxış / Vizual Bölmə (Mobil ekran interfeysi) -->
+        <!-- Baxış / Vizual Bölmə (Kart Paylaşıldıqda Açılan Ekran) -->
         <section class="preview-section hidden" id="preview-step">
             <div class="mobile-frame">
                 <div class="screen-content" id="screen-envelope">
@@ -78,24 +78,18 @@
                             <div class="cake-body">🎂</div>
                         </div>
                     </div>
-                    
-                    <div class="color-picker">
-                        <span class="color-dot" data-color="#e2b0ff" style="background: #e2b0ff;"></span>
-                        <span class="color-dot" data-color="#ffb0c1" style="background: #ffb0c1;"></span>
-                        <span class="color-dot" data-color="#ffd5b0" style="background: #ffd5b0;"></span>
-                    </div>
 
                     <button class="action-btn" id="blowBtn">🕯️ Şamı Üfür</button>
                     
                     <div class="success-message hidden" id="successMsg">
                         <h4>Təbrikiniz göndərildi! 🎉</h4>
-                        <button class="reset-btn" onclick="location.reload()">Yenisini Hazırla</button>
+                        <a href="index.html" class="reset-link">Yeni Kart Hazırla</a>
                     </div>
                 </div>
             </div>
         </section>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3.0"></script>
 </body>
 </html>

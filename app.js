@@ -1,3 +1,8 @@
+// EmailJS İnisializasiyası (Açarınızı bura daxil edin)
+(function() {
+    emailjs.init("aSuoxg5cuuhEBp_tO"); // Məs: "user_xxxxxx"
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     const greetingForm = document.getElementById('greetingForm');
     const builderStep = document.getElementById('builder-step');
@@ -12,56 +17,96 @@ document.addEventListener('DOMContentLoaded', () => {
     const blowBtn = document.getElementById('blowBtn');
     const flame = document.getElementById('flame');
     const successMsg = document.getElementById('successMsg');
+    const sendEmailBtn = document.getElementById('sendEmailBtn');
 
-    let formData = {};
+    // 1. URL-dən parametrləri oxuyuruq (Keçidlə gələn istifadəçi üçün)
+    const urlParams = new URLSearchParams(window.location.search);
+    const toParam = urlParams.get('to');
+    const fromParam = urlParams.get('from');
+    const msgParam = urlParams.get('msg');
 
-    // 1. Formu təsdiqlə və məlumatları saxla
-    greetingForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        formData = {
-            to: document.getElementById('toName').value,
-            from: document.getElementById('fromName').value,
-            message: document.getElementById('message').value
-        };
-
-        // Text-ləri yenilə
-        document.getElementById('previewTo').innerText = `Kimə: ${formData.to}`;
-        document.getElementById('previewText').innerText = formData.message;
-        document.getElementById('previewFrom').innerText = `Kimdən: ${formData.from}`;
-
-        // Ekranı dəyiş
+    if (toParam && fromParam && msgParam) {
+        // Əgər keçid parametri varsa, form əvəzinə kartı göstəririk
         builderStep.classList.add('hidden');
         previewStep.classList.remove('hidden');
-    });
 
-    // 2. Zərfə kliklədikdə məktubu aç
-    openEnvelopeBtn.addEventListener('click', () => {
-        screenEnvelope.classList.add('hidden');
-        screenLetter.classList.remove('hidden');
-    });
+        document.getElementById('previewTo').innerText = `Kimə: ${decodeURIComponent(toParam)}`;
+        document.getElementById('previewText').innerText = decodeURIComponent(msgParam);
+        document.getElementById('previewFrom').innerText = `Kimdən: ${decodeURIComponent(fromParam)}`;
+    }
 
-    // 3. Tort səhifəsinə keçid
-    toCakeBtn.addEventListener('click', () => {
-        screenLetter.classList.add('hidden');
-        screenCake.classList.remove('hidden');
-    });
+    // 2. Link Yaratmaq və Kopyalamaq
+    greetingForm.addEventListener('submit', (e) => {
+        e.preventDefault(); // Səhifənin yenilənməsinin qarşısını alırıq
 
-    // 4. Şamı üfürmək interaksiyası
-    blowBtn.addEventListener('click', () => {
-        flame.classList.add('out');
-        blowBtn.classList.add('hidden');
-        successMsg.classList.remove('hidden');
-    });
+        const to = document.getElementById('toName').value;
+        const from = document.getElementById('fromName').value;
+        const message = document.getElementById('message').value;
 
-    // 5. Rəng seçimləri
-    const colorDots = document.querySelectorAll('.color-dot');
-    const mobileFrame = document.querySelector('.mobile-frame');
+        const generatedLink = `${window.location.origin}${window.location.pathname}?to=${encodeURIComponent(to)}&from=${encodeURIComponent(from)}&msg=${encodeURIComponent(message)}`;
 
-    colorDots.forEach(dot => {
-        dot.addEventListener('click', (e) => {
-            const selectedColor = e.target.getAttribute('data-color');
-            mobileFrame.style.backgroundColor = selectedColor;
+        navigator.clipboard.writeText(generatedLink).then(() => {
+            alert('Təbrik kartı keçidi kopyalandı! Dostunuza göndərə bilərsiniz ✨');
+        }).catch(() => {
+            alert('Link kopyalana bilmədi, xahiş olunur yenidən cəhd edin.');
         });
     });
+
+    // 3. EmailJS İlə Email Göndərmə
+    sendEmailBtn.addEventListener('click', () => {
+        const toEmail = document.getElementById('toEmail').value;
+        const to = document.getElementById('toName').value;
+        const from = document.getElementById('fromName').value;
+        const message = document.getElementById('message').value;
+
+        if (!toEmail) {
+            alert('Xahiş olunur alıcının email ünvanını daxil edin.');
+            return;
+        }
+
+        const generatedLink = `${window.location.origin}${window.location.pathname}?to=${encodeURIComponent(to)}&from=${encodeURIComponent(from)}&msg=${encodeURIComponent(message)}`;
+
+        const templateParams = {
+            to_name: to,
+            from_name: from,
+            message: message,
+            to_email: toEmail,
+            card_link: generatedLink
+        };
+
+        sendEmailBtn.innerText = "Göndərilir...";
+
+        emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", templateParams)
+            .then(() => {
+                alert('Təbrik kartı uğurla e-poçta göndərildi! 🎉');
+                sendEmailBtn.innerText = "📧 Email ilə Göndər";
+            }, (error) => {
+                console.error('EmailJS Xətası:', error);
+                alert('Email göndərilərkən xəta baş verdi.');
+                sendEmailBtn.innerText = "📧 Email ilə Göndər";
+            });
+    });
+
+    // 4. Kart İnteraksiyaları
+    if (openEnvelopeBtn) {
+        openEnvelopeBtn.addEventListener('click', () => {
+            screenEnvelope.classList.add('hidden');
+            screenLetter.classList.remove('hidden');
+        });
+    }
+
+    if (toCakeBtn) {
+        toCakeBtn.addEventListener('click', () => {
+            screenLetter.classList.add('hidden');
+            screenCake.classList.remove('hidden');
+        });
+    }
+
+    if (blowBtn) {
+        blowBtn.addEventListener('click', () => {
+            flame.classList.add('out');
+            blowBtn.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+        });
+    }
 });
